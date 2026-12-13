@@ -4,15 +4,19 @@ import ua.edu.ucu.apps.orders.order.Order;
 import ua.edu.ucu.apps.orders.order.OrderObserver;
 import ua.edu.ucu.apps.orders.order.OrderStatus;
 
-/** Observer that e-mails the customer about every status change ("Order #7: SHIPPED"). TODO: implement. */
+/** E-mails the customer about every order status change. */
 public class EmailOrderNotifier implements OrderObserver {
+    private final Client client;
+    private final MailSender sender;
 
     public EmailOrderNotifier(Client client, MailSender sender) {
-        // TODO
+        this.client = java.util.Objects.requireNonNull(client, "client");
+        this.sender = java.util.Objects.requireNonNull(sender, "sender");
     }
 
     @Override
     public void update(Order order, OrderStatus status) {
-        throw new UnsupportedOperationException("TODO");
+        sender.send(new Mail(client.getEmail(), "Order #" + order.getId() + ": " + status,
+                "Your order status is " + status + "."));
     }
 }
